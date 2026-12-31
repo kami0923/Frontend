@@ -1,0 +1,428 @@
+:root {
+  --wall: #d9512c;
+  --wall-deep: #b93f1e;
+  --door: #20398a;
+  --door-deep: #172a69;
+  --light: #ffd978;
+  --ink: #1c1a2e;
+  --quiet: #5d5a70;
+  --rule: #c9c6d4;
+  --bad: #b3202c;
+  --good: #1b6b46;
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #fff;
+  font: 400 1rem/1.5 "Familjen Grotesk", system-ui, sans-serif;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+}
+
+/* ---------- The doorway ---------- */
+
+.scene {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  display: grid;
+  place-items: end center;
+  background: linear-gradient(var(--wall) 0 84%, var(--wall-deep) 84%);
+}
+
+.doorway {
+  --open: 0;
+  position: relative;
+  width: min(54%, 21rem);
+  aspect-ratio: 5 / 9;
+  margin-bottom: 16vh;
+  perspective: 1100px;
+}
+
+.frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 0.9rem solid #fff4e6;
+  border-bottom: 0;
+  border-radius: 50vw 50vw 0 0;
+  background: radial-gradient(circle at 50% 78%, #fff6d6, var(--light) 62%);
+}
+
+/* A path and a low sun, seen once the door opens */
+.frame::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 34%;
+  width: 34%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #f28a3c;
+  transform: translateX(-50%);
+}
+
+.frame::after {
+  content: "";
+  position: absolute;
+  inset: 62% 0 0;
+  background: #5b8f5a;
+  clip-path: polygon(0 18%, 44% 0, 56% 0, 100% 18%, 100% 100%, 82% 100%, 53% 0, 47% 0, 18% 100%, 0 100%);
+}
+
+.leaf {
+  position: absolute;
+  inset: 0.9rem 0.9rem 0;
+  border-radius: 50vw 50vw 0 0;
+  background: linear-gradient(90deg, var(--door-deep), var(--door) 22%);
+  transform-origin: left;
+  transform: rotateY(calc(var(--open) * -68deg));
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.leaf::before,
+.leaf::after {
+  content: "";
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  border: 3px solid var(--door-deep);
+  background: rgb(255 255 255 / 0.05);
+}
+
+.leaf::before {
+  top: 11%;
+  height: 37%;
+  border-radius: 50vw 50vw 0 0;
+}
+
+.leaf::after {
+  top: 56%;
+  height: 34%;
+}
+
+.knob {
+  position: absolute;
+  right: 5.5%;
+  top: 51%;
+  width: 7%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff1c4, #d99a2b 70%);
+}
+
+/* Light falling across the floor, wider as the door opens */
+.spill {
+  position: absolute;
+  top: 100%;
+  left: -22%;
+  right: -22%;
+  height: 16vh;
+  background: var(--light);
+  clip-path: polygon(18.5% 0, 81.5% 0, 100% 100%, 0 100%);
+  opacity: calc(var(--open) * 0.85);
+  transition: opacity 0.7s ease;
+}
+
+.steps {
+  position: absolute;
+  bottom: 5vh;
+  margin: 0;
+  padding: 0.5rem 1.1rem;
+  border-radius: 0.4rem;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 500;
+}
+
+/* ---------- The form ---------- */
+
+.panel {
+  display: grid;
+  align-content: center;
+  padding: clamp(2rem, 6vw, 5rem) clamp(1.25rem, 6vw, 6rem);
+}
+
+.inner {
+  width: 100%;
+  max-width: 26rem;
+}
+
+.wide .inner {
+  max-width: 36rem;
+}
+
+h1 {
+  margin: 0 0 0.4rem;
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.lead {
+  margin: 0 0 2rem;
+  color: var(--quiet);
+}
+
+form {
+  display: grid;
+  gap: 1.15rem;
+}
+
+fieldset {
+  display: grid;
+  gap: 1.15rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+fieldset + fieldset {
+  margin-top: 1rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--rule);
+}
+
+legend {
+  float: left;
+  padding: 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.15rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+  align-content: start;
+}
+
+label {
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.65rem 0.9rem;
+  border: 1.5px solid #858198;
+  border-radius: 0.6rem;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+
+textarea {
+  resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--door);
+  outline: 3px solid rgb(32 57 138 / 0.28);
+}
+
+[aria-invalid="true"] {
+  border-color: var(--bad);
+  background: #fff6f6;
+}
+
+.hint,
+.error {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--quiet);
+}
+
+.error {
+  color: var(--bad);
+  font-weight: 500;
+}
+
+.error:empty {
+  display: none;
+}
+
+.secret {
+  position: relative;
+}
+
+.secret input {
+  padding-right: 5rem;
+}
+
+.secret button {
+  position: absolute;
+  inset: 0 0 0 auto;
+  min-width: 4.5rem;
+  border: 0;
+  border-radius: 0.6rem;
+  background: none;
+  color: var(--door);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.1rem;
+  margin: 0.15rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.92rem;
+  color: var(--quiet);
+}
+
+.rules li::before {
+  content: "○ ";
+}
+
+.rules .met {
+  color: var(--good);
+  font-weight: 600;
+}
+
+.rules .met::before {
+  content: "✓ ";
+}
+
+.submit {
+  min-height: 3.25rem;
+  margin-top: 0.4rem;
+  border: 0;
+  border-radius: 0.6rem;
+  background: var(--door);
+  color: #fff;
+  font: inherit;
+  font-size: 1.06rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.submit:hover {
+  background: var(--door-deep);
+}
+
+a {
+  color: var(--door);
+  font-weight: 600;
+  text-underline-offset: 0.2em;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--wall);
+  outline-offset: 3px;
+}
+
+.message {
+  padding: 1rem 1.1rem;
+  border-radius: 0.6rem;
+}
+
+.message p {
+  margin: 0;
+}
+
+.message strong {
+  display: block;
+}
+
+.message.bad {
+  background: #fdeaea;
+  color: #7d141d;
+}
+
+.message.good {
+  background: #e3f3ea;
+  color: #124a30;
+}
+
+.switch {
+  margin: 1.6rem 0 0;
+}
+
+.demo {
+  margin: 0.4rem 0 0;
+  font-size: 0.92rem;
+  color: var(--quiet);
+}
+
+@media (max-width: 820px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  .scene {
+    position: relative;
+    height: 15rem;
+  }
+
+  .doorway {
+    width: 6.6rem;
+    margin-bottom: 2.4rem;
+  }
+
+  .frame {
+    border-width: 0.45rem;
+    border-bottom: 0;
+  }
+
+  .leaf {
+    inset: 0.45rem 0.45rem 0;
+  }
+
+  .spill {
+    height: 2.4rem;
+  }
+
+  .steps {
+    display: none;
+  }
+
+  .panel {
+    align-content: start;
+    justify-items: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
